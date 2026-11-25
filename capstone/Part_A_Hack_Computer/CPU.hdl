@@ -1,0 +1,39 @@
+// Hack CPU
+CHIP CPU {
+    IN  inM[16], instruction[16], reset;
+    OUT outM[16], writeM, addressM[15], pc[15];
+
+    PARTS:
+    // Decode the two instruction types.
+    Not(in=instruction[15], out=isAInstruction);
+    Not(in=isAInstruction, out=isCInstruction);
+
+    // A-register: load from instruction or from the ALU result.
+    Or(a=isAInstruction, b=instruction[5], out=loadA);
+    Mux16(a=outA, b=inM, sel=instruction[12], out=aluInputM);
+    Mux16(a=instruction, b=aluOut, sel=isCInstruction, out=aInput);
+    ARegister(in=aInput, load=loadA, out=outA, out[0..14]=addressM);
+
+    // D-register.
+    And(a=isCInstruction, b=instruction[4], out=loadD);
+    DRegister(in=aluOut, load=loadD, out=outD);
+
+    // ALU and write control.
+    ALU(x=outD, y=aluInputM,
+        zx=instruction[11], nx=instruction[10],
+        zy=instruction[9], ny=instruction[8],
+        f=instruction[7], no=instruction[6],
+        out=aluOut, out=outM, zr=zr, ng=ng);
+    And(a=isCInstruction, b=instruction[3], out=writeM);
+
+    // Jump logic.
+    Or(a=zr, b=ng, out=zrOrNg);
+    Not(in=zrOrNg, out=positive);
+    And(a=zr, b=instruction[1], out=jumpEQ);
+    And(a=ng, b=instruction[2], out=jumpLT);
+    And(a=positive, b=instruction[0], out=jumpGT);
+    Or(a=jumpEQ, b=jumpLT, out=jumpLE);
+    Or(a=jumpLE, b=jumpGT, out=jumpCondition);
+    And(a=isCInstruction, b=jumpCondition, out=loadPC);
+    PC(in=outA, load=loadPC, inc=true, reset=reset, out[0..14]=pc);
+}

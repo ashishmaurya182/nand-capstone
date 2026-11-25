@@ -1,0 +1,33 @@
+// Hack Memory
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+
+    PARTS:
+    // Address 24576 is the only valid keyboard address.
+    Or(a=address[0], b=address[1], out=low01);
+    Or(a=low01, b=address[2], out=low012);
+    Or(a=low012, b=address[3], out=low0123);
+    Or(a=low0123, b=address[4], out=low01234);
+    Or(a=low01234, b=address[5], out=low012345);
+    Or(a=low012345, b=address[6], out=low0123456);
+    Or(a=low0123456, b=address[7], out=low01234567);
+    Or(a=low01234567, b=address[8], out=low012345678);
+    Or(a=low012345678, b=address[9], out=low0123456789);
+    Or(a=low0123456789, b=address[10], out=low012345678910);
+    Or(a=low012345678910, b=address[11], out=low01234567891011);
+    Or(a=low01234567891011, b=address[12], out=lowNonzero);
+    Not(in=lowNonzero, out=lowIsZero);
+    And(a=address[13], b=address[14], out=highIsKeyboard);
+    And(a=highIsKeyboard, b=lowIsZero, out=isKeyboard);
+
+    DMux(in=load, sel=address[14], a=loadRam, b=loadHigh);
+    DMux(in=loadHigh, sel=isKeyboard, a=loadScreen, b=loadKeyboard);
+
+    RAM16K(in=in, load=loadRam, address=address[0..13], out=ramOut);
+    Screen(in=in, load=loadScreen, address=address[0..12], out=screenOut);
+    Keyboard(out=keyboardOut);
+
+    Mux16(a=ramOut, b=screenOut, sel=address[14], out=ramScreenOut);
+    Mux16(a=ramScreenOut, b=keyboardOut, sel=isKeyboard, out=out);
+}
