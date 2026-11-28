@@ -18,6 +18,19 @@ Open <http://localhost:8000>. The browser needs an internet connection to load
 the pinned Pyodide runtime from jsDelivr. All project files are otherwise read
 from this directory.
 
+## Deploy to Vercel
+
+The GitHub repository root contains the project in `capstone/`, and the
+dashboard entry point is `capstone/dashboard/index.html`. The repository-root
+`vercel.json` publishes `capstone/dashboard` as a static site without a build
+step.
+
+In Vercel, keep **Root Directory** set to the repository root (`.`) and remove
+any conflicting build or output-directory overrides. No `package.json` or
+SPA rewrite is needed; section navigation uses URL hashes.
+
+After committing and pushing the configuration, trigger a new deployment.
+
 ## Deploy to Netlify
 
 1. In Netlify, choose **Add new site → Deploy manually** (or drag-and-drop deploy).
