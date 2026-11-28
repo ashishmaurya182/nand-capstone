@@ -1,0 +1,487 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Hack Computer Lab | Ashish Maurya</title><script src="student.js"></script><style id="dashboard-adaptations">.test-record{display:grid;gap:10px;margin-top:12px}.test-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,235,239,.07);cursor:pointer;color:var(--ink)}.test-row input{width:18px;height:18px;flex:none;accent-color:#f14c65}.test-row span{flex:1;min-width:0}.test-row small{display:block;color:var(--ink-soft);font-size:11px}.test-row strong{font:500 11px var(--font-mono);white-space:nowrap;color:#ffd078}.test-row strong.is-passed,.present{color:#72d99a}.inventory-list{display:grid;gap:8px;margin-top:14px}.inventory-list>div,.memory-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,235,239,.06)}.inventory-list code,.memory-row small{font:11px var(--font-mono);overflow-wrap:anywhere}.inventory-list b,.submission-state{font:500 11px var(--font-mono);white-space:nowrap;color:#ffd078}.inventory-list b.present,.submission-state.is-passed,.exact{color:#72d99a}.inventory-list b.missing{color:#ffd078}.memory-row b{font:11px var(--font-mono)}.memory-row small{display:block;color:var(--ink-soft);font-size:9px;margin-top:4px}.memory-row span{font:11px var(--font-mono);text-align:right}.compare-box{margin-top:12px;padding:12px;border:1px solid rgba(255,190,204,.18);border-radius:12px;background:rgba(255,235,239,.06);color:var(--on-dark-soft);font-size:12px;overflow-wrap:anywhere}.compare-box pre,.console-text{max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd0d7;font:11px/1.6 var(--font-mono)}.error-text{color:#ff8790}.self-test-result{margin:12px 0;color:var(--on-dark-soft);font:11px var(--font-mono)}.self-test-result.pass{color:#72d99a}.self-test-result.fail{color:#ff8790}.submission-state{margin-left:auto}.student-record small{color:var(--on-dark-soft);font:10px var(--font-mono);text-transform:uppercase;letter-spacing:.06em}.student-record b{font-size:12px}.evidence-card img[hidden]{display:none}.evidence-card input{color:var(--on-dark-soft)}#outTabs button{border:1px solid rgba(255,190,204,.16)}#outTabs button.on{background:linear-gradient(135deg,#ff7485,#e53350);color:#260910}.red-note{margin-top:14px}@media(max-width:520px){.test-row{align-items:flex-start;flex-wrap:wrap}.test-row strong{margin-left:30px}.inventory-list>div{align-items:flex-start;flex-direction:column}.memory-row{align-items:flex-start;flex-direction:column}.memory-row span{text-align:left}}</style><style id="red-glass-details">.header-profile{display:grid;gap:2px;min-width:0;color:var(--on-dark)}.header-profile b{font:600 12px var(--font-body)}.header-profile span{font:10px var(--font-mono);color:var(--on-dark-soft)}.roll{display:block!important}.test-row{margin-bottom:2px}.submission-state{font-size:10px}.test-row strong{max-width:130px;text-align:right}.check label{align-items:center}.check label span{flex:1}.compare-box{line-height:1.55}.student-record{margin-top:0}.inventory-list code{color:var(--on-dark)}.evidence-card{box-shadow:0 12px 30px #09030655}.card .evidence-card small{color:var(--on-dark-soft)}@media(max-width:860px){.header-profile{order:4;flex-basis:100%;padding:5px 2px}.top-right{margin-left:auto}.roll{display:block!important;font-size:8px}.roll b{font-size:9px}}@media(max-width:520px){.top{gap:7px}.header-profile span{font-size:9px}.top-right{gap:5px}.top-right .btn{font-size:10px;padding:8px 10px}.roll{padding:4px 6px}}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: one green-lab shell, five hash-routed views (home, part-a, part-b, part-c, submission).
+   Cream cards float on a deep green ground; code and screen panels sit darker than the ground. */
+:root {
+  --bg: #33432b;
+  --bg-deep: #25331f;
+  --card: #fbf9f0;
+  --card-2: #f0edde;
+  --ink: #1e2a19;
+  --ink-soft: #5b674f;
+  --line: #dcd7c2;
+  --green: #2f4a2a;
+  --on-dark: #f3efdc;
+  --on-dark-soft: #b9c5a8;
+  --code-bg: #1d2a17;
+  --code-ink: #dbe5cb;
+  --code-dim: #7e9370;
+  --code-key: #f0d9a0;
+  --ok: #2e7d32;
+  --warn: #9a5b06;
+  --err: #b3261e;
+  --paper: #f3f0e2;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--on-dark);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 40px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--code-key); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.on-dark .eyebrow, .eyebrow.light { color: var(--on-dark-soft); }
+
+/* header */
+.top {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 20;
+  margin-top: 12px; padding: 9px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  background: rgba(37, 51, 31, 0.94); border: 1px solid rgba(243, 239, 220, 0.1); border-radius: 18px;
+  backdrop-filter: blur(6px);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--card); color: var(--green); display: grid; place-items: center; flex: none; }
+.brand b { display: block; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--on-dark); }
+.brand small { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--on-dark-soft); text-transform: uppercase; }
+.nav { display: flex; gap: 4px; padding: 4px; background: rgba(0, 0, 0, 0.22); border-radius: 999px; overflow-x: auto; max-width: 100%; }
+.nav a { text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; color: var(--on-dark); white-space: nowrap; }
+.nav a:hover { background: rgba(243, 239, 220, 0.12); }
+.nav a.on { background: var(--card); color: var(--green); }
+.top-right { display: flex; align-items: center; gap: 10px; }
+.roll { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; color: var(--on-dark-soft); text-transform: uppercase; padding: 5px 10px; background: rgba(0, 0, 0, 0.2); border-radius: 8px; line-height: 1.35; }
+.roll b { display: block; font-weight: 500; font-size: 11px; color: var(--on-dark); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; text-decoration: none; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 12px; background: var(--card); color: var(--green); }
+.btn.dark { background: var(--green); color: var(--on-dark); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn:hover { filter: brightness(0.96); }
+.btn[disabled] { opacity: 0.5; cursor: default; }
+@media (max-width: 860px) {
+  .top { position: static; }
+  .nav { order: 3; flex-basis: 100%; }
+  .roll { display: none; }
+}
+
+/* views and cards */
+.view { padding-top: 20px; display: grid; gap: 20px; }
+.card { background: var(--card); color: var(--ink); border-radius: 20px; padding: 24px; min-width: 0; }
+.card h2 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.08; }
+.card h3 { font-size: 24px; line-height: 1.15; }
+.lede { color: var(--ink-soft); max-width: 62ch; margin-top: 10px; }
+.page-head { display: flex; justify-content: space-between; gap: 18px 24px; flex-wrap: wrap; align-items: flex-end; }
+.page-head > div:first-child { min-width: 0; flex: 1 1 320px; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--card-2); color: var(--ink-soft); border: 1px solid var(--line); margin-bottom: 12px; }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--card-2); border-radius: 12px; border: 1px solid var(--line); flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 9px; font-family: var(--font-mono); }
+.seg button.on { background: var(--card); color: var(--green); box-shadow: 0 1px 0 var(--line), 0 0 0 1px var(--line); }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* home */
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 28px; align-items: center; padding: clamp(20px, 4vw, 40px); }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.hero h1 { font-size: clamp(38px, 6.4vw, 66px); line-height: 1.02; margin: 12px 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 6px 11px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); }
+.chip b { font-weight: 500; color: var(--green); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.mini { margin: 0; }
+.mini-screen { position: relative; aspect-ratio: 2 / 1; width: 100%; background: var(--paper); border: 6px solid var(--bg-deep); border-radius: 10px; overflow: hidden; }
+.mini-box { position: absolute; left: 0; top: 25.39%; width: 9.375%; height: 7.81%; background: #14170f; }
+.mini-tag { position: absolute; left: 8.4%; top: 21.5%; font-family: var(--font-mono); font-size: 10px; color: var(--ink-soft); white-space: nowrap; }
+.mini figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); margin-top: 10px; }
+.sec-head { padding: 12px 4px 0; }
+.sec-head h2 { font-size: clamp(28px, 4vw, 38px); color: var(--on-dark); }
+.sec-head p { color: var(--on-dark-soft); margin-top: 6px; }
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.pillar { display: flex; flex-direction: column; gap: 10px; }
+.pillar-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.ico { width: 40px; height: 40px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--green); }
+.marks { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); }
+.pillar p.d { color: var(--ink-soft); font-size: 14px; flex: 1; }
+.pillar a.go { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; text-decoration: none; font-weight: 600; font-size: 14px; }
+table.kv { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.kv th, table.kv td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.kv th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+table.kv td.m { font-family: var(--font-mono); font-size: 13px; }
+.scroll-x { overflow-x: auto; }
+
+/* code */
+.codebox { background: var(--code-bg); color: var(--code-ink); border-radius: 14px; overflow: hidden; min-width: 0; }
+.codebar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgba(243, 239, 220, 0.1); font-family: var(--font-mono); font-size: 12px; color: var(--code-dim); flex-wrap: wrap; }
+.codebar b { color: var(--code-ink); font-weight: 500; }
+.src { counter-reset: line; list-style: none; margin: 0; padding: 12px 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; overflow: auto; max-height: 460px; }
+.src li { counter-increment: line; display: grid; grid-template-columns: 3.2em max-content; padding-right: 16px; white-space: pre; min-width: max-content; }
+.src li::before { content: counter(line); text-align: right; padding-right: 14px; color: var(--code-dim); opacity: 0.7; user-select: none; }
+.src .c { color: var(--code-dim); }
+.src .k { color: var(--code-key); }
+.src .l { color: #9ed39a; }
+.src .a { color: #c9d9b2; }
+.copy { border: 1px solid rgba(243, 239, 220, 0.25); background: transparent; color: var(--code-ink); font-family: var(--font-mono); font-size: 11px; padding: 5px 10px; border-radius: 8px; }
+.copy:hover { background: rgba(243, 239, 220, 0.1); }
+.pins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin: 18px 0; }
+@media (max-width: 640px) { .pins { grid-template-columns: 1fr; } }
+.pins h4, .side h4 { margin: 0 0 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+.pin { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; }
+.pin b { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
+.pin span { display: block; font-size: 12.5px; color: var(--ink-soft); }
+.side { display: grid; gap: 20px; }
+.hl { display: grid; gap: 8px; margin-top: 12px; }
+.hl div { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+.hl b { font-family: var(--font-mono); font-weight: 500; color: var(--green); margin-right: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+.badge.pass { background: #dcefd9; color: var(--ok); }
+.badge.pending { background: #f4e6c8; color: var(--warn); }
+.board { display: grid; gap: 8px; margin-top: 12px; }
+.board div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); font-family: var(--font-mono); font-size: 12.5px; }
+.note { font-size: 13px; color: var(--ink-soft); margin-top: 12px; }
+
+/* assembler studio */
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 18px; }
+.presets .eyebrow { margin-right: 4px; }
+.presets button { border: 1px solid var(--line); background: var(--card-2); color: var(--ink); font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; }
+.presets button.on { background: var(--green); color: var(--on-dark); border-color: var(--green); }
+.status { margin-left: auto; font-family: var(--font-mono); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.status.ok { color: var(--ok); } .status.warn { color: var(--warn); } .status.err { color: var(--err); }
+.editor-head, .out-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+textarea.editor { width: 100%; height: 430px; resize: vertical; background: var(--card-2); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; tab-size: 4; white-space: pre; overflow: auto; }
+.under { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 12.5px; color: var(--ink-soft); flex-wrap: wrap; }
+.outpanel { background: var(--bg-deep); color: var(--code-ink); border-radius: 20px; padding: 18px; min-width: 0; }
+.otabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.otabs button { border: 0; background: rgba(243, 239, 220, 0.08); color: var(--code-ink); font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; }
+.otabs button.on { background: var(--card); color: var(--green); }
+.outbody { background: var(--code-bg); border-radius: 14px; height: 400px; overflow: auto; padding: 12px 14px; margin-top: 12px; font-family: var(--font-mono); font-size: 12.5px; }
+.hrow { display: grid; grid-template-columns: 3em minmax(0, 1fr) 3.5em; gap: 10px; line-height: 1.75; }
+.hrow i { font-style: normal; color: var(--code-dim); text-align: right; }
+.hrow s { text-decoration: none; color: var(--code-dim); font-size: 11px; text-align: right; }
+.hrow code { font-family: inherit; letter-spacing: 0.05em; color: #e6f0d6; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-family: var(--font-mono); font-size: 11.5px; color: var(--on-dark-soft); }
+.stats b { color: var(--on-dark); font-weight: 500; }
+.warnlist { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: rgba(240, 217, 160, 0.12); color: var(--code-key); list-style: none; font-size: 12px; }
+.errbox { color: #ffb4a9; padding: 6px 2px; }
+.symtab { width: 100%; border-collapse: collapse; }
+.symtab th, .symtab td { text-align: left; padding: 5px 8px; border-bottom: 1px solid rgba(243, 239, 220, 0.08); }
+.symtab th { color: var(--code-dim); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+details.pre summary { cursor: pointer; color: var(--code-dim); padding: 8px 0; }
+
+/* emulator */
+.screen-wrap { background: var(--bg-deep); padding: 10px; border-radius: 14px; }
+canvas#screen { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; background: var(--paper); border-radius: 6px; }
+.screen-cap { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10.5px; color: var(--on-dark-soft); padding: 8px 2px 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; }
+.controls .btn { border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+.controls .btn.hold { background: var(--green); color: var(--on-dark); border-color: var(--green); touch-action: none; user-select: none; -webkit-user-select: none; }
+.controls .btn.hold.down { filter: brightness(1.3); }
+.speed { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
+.speed input { width: 130px; accent-color: var(--green); }
+.regs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.reg { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-width: 0; }
+.reg small { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.reg b { font-family: var(--font-mono); font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+.reg.wide { grid-column: 1 / -1; }
+.reg.wide b { font-size: 13px; letter-spacing: 0.04em; }
+.mem { display: grid; gap: 8px; margin-top: 12px; }
+.mem div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); font-family: var(--font-mono); font-size: 12px; }
+.mem div span { color: var(--ink-soft); }
+.mem div.hit { border-color: var(--green); background: #e6efd9; }
+.live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-2); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-soft); }
+.live.held .dot { background: var(--ok); }
+.cyc { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--line); }
+.cardhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* submission */
+.check { display: grid; gap: 8px; margin-top: 14px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); cursor: pointer; font-size: 14px; }
+.check input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--green); flex: none; }
+.check label.done span { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, 0.25); }
+.progress { height: 8px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); overflow: hidden; margin-top: 12px; }
+.progress i { display: block; height: 100%; background: var(--green); width: 0; transition: width 0.3s; }
+ul.plain { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+ul.plain li::marker { color: var(--green); }
+
+/* footer */
+.foot { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(243, 239, 220, 0.12); display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; }
+@media (max-width: 960px) { .foot { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .foot { grid-template-columns: 1fr; } }
+.foot h5 { margin: 0 0 12px; font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--code-key); }
+.foot p, .foot li { font-size: 13px; color: var(--on-dark-soft); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot dl { margin: 0; display: grid; gap: 8px; font-family: var(--font-mono); font-size: 12px; }
+.foot dl div { display: flex; justify-content: space-between; gap: 12px; }
+.foot dt { color: var(--on-dark-soft); }
+.foot dd { margin: 0; color: var(--on-dark); text-align: right; }
+.record { background: rgba(0, 0, 0, 0.2); border-radius: 14px; padding: 14px; font-size: 13px; display: grid; gap: 4px; color: var(--on-dark-soft); }
+.record b { color: var(--on-dark); font-weight: 600; }
+.legal { margin-top: 28px; font-size: 12px; color: var(--on-dark-soft); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
+
+<style id="red-glass-theme">:root{color-scheme:dark;--bg:#17070b;--bg-deep:#240910;--card:rgba(78,18,31,.62);--card-2:rgba(255,235,239,.08);--ink:#fff0f3;--ink-soft:#e0bdc4;--line:rgba(255,197,208,.2);--green:#f14c65;--on-dark:#fff2f4;--on-dark-soft:#e7c2c8;--code-bg:#16090e;--code-ink:#f3e6e9;--code-dim:#bd8993;--code-key:#ffb6c1;--ok:#72d99a;--warn:#ffd078;--err:#ff727f;--paper:#f8eff1;--glass:rgba(90,18,34,.5)}body{background:radial-gradient(ellipse at 12% 4%,#7d172c 0,transparent 35%),radial-gradient(ellipse at 88% 20%,#591326 0,transparent 34%),linear-gradient(145deg,#17070b,#260910 58%,#12070a);color:var(--on-dark)}body::before{background:#1b080e}.top{background:rgba(31,8,15,.68);border-color:rgba(255,200,210,.2);backdrop-filter:blur(18px);box-shadow:0 12px 40px #09030680}.card,.outpanel{background:var(--glass);color:var(--ink);border:1px solid rgba(255,190,204,.2);box-shadow:0 15px 44px #09030666,inset 0 1px 0 #ffffff12;backdrop-filter:blur(20px)}.card h2,.card h3,.card h4,.card p,.card li,.card td,.card th,.card dd,.card dt{color:inherit}.card .lede,.card .note,.card .eyebrow,.card .pin span,.card .reg small,.card .mem span{color:var(--ink-soft)}.btn{background:linear-gradient(135deg,#ff7184,#e93351);color:#260910;box-shadow:0 7px 22px #ef37512a}.btn.dark,.controls .btn.hold{background:linear-gradient(135deg,#d92b48,#8f142d);color:#fff3f5;border-color:#ff7184}.btn.ghost,.controls .btn{background:rgba(255,245,247,.08);color:#fff0f3;border-color:rgba(255,199,210,.25)}.btn:hover,.presets button:hover{filter:brightness(1.13)}.nav{background:#10050980}.nav a.on{background:linear-gradient(135deg,#ff7485,#e53350);color:#260910}.brand-mark,.ico,.chip,.tag,.marks,.pin,.hl div,.board div,.reg,.mem div,.check label{background:rgba(255,235,239,.08);border-color:rgba(255,197,208,.18);color:var(--ink)}.mini-screen{background:#f8eff1;border-color:#4b1020}.mini-tag{color:#65303c}.mini-box{background:#181013}.chip b,.ul.plain li::marker{color:#ff7184}.card .kv th,.card .kv td{border-color:var(--line)}.card .kv th,.pins h4,.side h4,.card .eyebrow{color:#f4bbc4}.card .kv td.m,.pin b,.hl b,.reg b,.mem div,.check label,.marks{color:#fff0f3}.codebox,.outpanel{background:rgba(17,5,10,.78);border:1px solid rgba(255,192,206,.16)}.src .k{color:#ffb7c3}.src .l{color:#f791a1}.src .a{color:#ffd0d7}.screen-wrap{background:#14070b}.screen-cap,.stats{color:#e6c1c8}.controls .btn:hover{background:#72152b}.live{background:rgba(255,235,239,.08);border-color:rgba(255,197,208,.22);color:#fff0f3}.check label:hover,.board div:hover{border-color:#f14c65}.check input{accent-color:#ed3b58}.progress i{background:linear-gradient(90deg,#ff7485,#ca1839)}.badge.pass{background:#153d2b;color:#9be7b4}.badge.pending{background:#4b3214;color:#ffd078}.roll{background:#10050980;color:#ffe9ed}.foot{border-color:#ffffff20}.record{background:rgba(255,235,239,.07);border-color:#ffffff20}.selftest-panel{margin-top:16px}.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}.evidence-card{padding:16px;border:1px solid rgba(255,197,208,.2);border-radius:16px;background:rgba(255,235,239,.07);min-width:0}.evidence-card strong,.evidence-card small{display:block}.evidence-card small{margin:5px 0 12px;color:var(--ink-soft);overflow-wrap:anywhere}.evidence-card input{max-width:100%;font-size:12px}.evidence-card img{display:block;width:100%;max-height:200px;object-fit:contain;margin-top:12px;border-radius:10px;background:#100509}.red-note{padding:14px 16px;border:1px solid #ff718455;border-radius:14px;background:#a1153026;color:#ffe9ed}.student-record{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}.student-record span{padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff09;color:#fff0f3}.upload-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}@media(max-width:600px){body{padding-left:16px;padding-right:16px}.card{padding:18px}.evidence-grid{grid-template-columns:1fr}}@supports not ((backdrop-filter:blur(2px))){.card,.top,.outpanel{background:#47101f}}</style>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#home" aria-label="Hack Computer Lab home">
+      <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+      <span><b>HACK COMPUTER LAB</b><small>Nand to Tetris · ETCNTC301 · KRMU</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#home">Home</a><a href="#part-a">Part A</a><a href="#part-b">Part B</a><a href="#part-c">Part C</a><a href="#submission">Submission</a>
+    </nav>
+    <div class="top-right">
+      <div class="roll">Roll <span data-bind="roll"></span><b>Parameter K = <span data-bind="k"></span></b></div>
+      <a class="btn" href="#part-c"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Box Emulator</a>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main>
+  <section class="view" id="view-home">
+    <div class="card hero">
+      <div>
+        <p class="eyebrow">Capstone project · Nand to Tetris – I</p>
+        <h1>Make the Computer Draw a Box</h1>
+        <p class="lede">A Hack computer in HDL, a two-pass assembler in Python, and an assembly program that paints a black box while any key is held. The assembler and the emulator on this site run in your browser, so you can check each part yourself.</p>
+        <div class="chips">
+          <span class="chip">Student <b data-bind="name"></b></span>
+          <span class="chip">Roll <b data-bind="roll"></b></span>
+          <span class="chip">K = <b data-bind="k"></b></span>
+          <span class="chip">Box <b><span data-bind="width"></span> × <span data-bind="height"></span> px at row <span data-bind="startRow"></span></b></span>
+        </div>
+        <div class="cta">
+          <a class="btn dark" href="#part-c">Run the box emulator</a>
+          <a class="btn ghost" href="#part-b">Open assembler studio</a>
+        </div>
+      </div>
+      <figure class="mini">
+        <div class="mini-screen" role="img" aria-label="Screen 512 by 256 pixels with a small black box at the left edge, starting at row 34">
+          <div class="mini-box"></div><div class="mini-tag">row 34 · 32 × 20 px</div>
+        </div>
+        <figcaption>Hack screen, 512 × 256 pixels, drawn to scale. The box starts at the left edge on row <span data-bind="startRow"></span>.</figcaption>
+      </figure>
+    </div>
+
+    <div class="sec-head">
+      <p class="eyebrow light">Project sections</p>
+      <h2>The Three Pillars of the Hack Machine</h2>
+      <p>Explore the hardware, assembler and emulator that make up this capstone.</p>
+    </div>
+    <div class="pillars">
+      <article class="card pillar">
+        <div class="pillar-top"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span></div>
+        <span class="eyebrow">Part A</span><h3>Hack Computer HDL</h3>
+        <p class="d">Read the hardware description sources <span class="mono">CPU.hdl</span>, <span class="mono">Memory.hdl</span> and <span class="mono">Computer.hdl</span>, with their pins and the logic behind each.</p>
+        <a class="go" href="#part-a"><span>Inspect HDL sources</span><span>→</span></a>
+      </article>
+      <article class="card pillar">
+        <div class="pillar-top"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span></div>
+        <span class="eyebrow">Part B</span><h3>Python Assembler</h3>
+        <p class="d">Type or paste Hack assembly and see 16-bit machine code, the symbol table, and the duplicate-label warning required for K mod 3 = <span data-bind="mod3"></span>.</p>
+        <a class="go" href="#part-b"><span>Open assembler studio</span><span>→</span></a>
+      </article>
+      <article class="card pillar">
+        <div class="pillar-top"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span></div>
+        <span class="eyebrow">Part C</span><h3>Box Program &amp; Emulator</h3>
+        <p class="d">A 16-bit Hack CPU emulator runs <span class="mono">Box.hack</span>. Hold any key to draw the <span data-bind="width"></span> × <span data-bind="height"></span> box at row <span data-bind="startRow"></span>, release it to erase.</p>
+        <a class="go" href="#part-c"><span>Run software emulator</span><span>→</span></a>
+      </article>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Personal parameters</p>
+      <h3 style="margin:6px 0 12px">What K = <span data-bind="k"></span> decides</h3>
+      <div class="scroll-x"><table class="kv">
+        <thead><tr><th>Item</th><th>Rule</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Extra assembler feature</td><td class="m">K mod 3 = <span data-bind="k"></span> mod 3</td><td class="m"><span data-bind="mod3"></span> → warn when a label is defined twice</td></tr>
+          <tr><td>Start row</td><td class="m">K</td><td class="m">row <span data-bind="startRow"></span></td></tr>
+          <tr><td>Height</td><td class="m">fixed</td><td class="m"><span data-bind="height"></span> rows (rows <span data-bind="startRow"></span> to <span data-bind="endRow"></span>)</td></tr>
+          <tr><td>Width</td><td class="m">16 × ((K mod 4) + 1) = 16 × <span data-bind="words"></span></td><td class="m"><span data-bind="width"></span> px = <span data-bind="words"></span> words per row</td></tr>
+          <tr><td>First screen word</td><td class="m">16384 + 32 × <span data-bind="startRow"></span></td><td class="m"><span data-bind="startAddr"></span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- PART A -->
+  <section class="view" id="view-part-a" hidden>
+    <div class="card page-head">
+      <div>
+        <span class="tag">Part A · Hardware description language</span>
+        <h2>Hack Computer HDL Architecture</h2>
+        <p class="lede">The three top-level chips that make the computer: the CPU, the memory map, and the complete machine. Pick a chip to read its source.</p>
+      </div>
+      <div class="seg" id="chipTabs" role="tablist" aria-label="HDL files"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card" id="chipMain"></div>
+      <div class="side">
+        <div class="card"><h4 class="eyebrow">Hardware logic highlights</h4><div class="hl" id="chipHl"></div></div>
+        <div class="card">
+          <h4 class="eyebrow">Official test record</h4>
+          <div class="board" id="board"></div>
+          <p class="note">These badges record what you saw in the Nand2Tetris Hardware Simulator. A web page cannot run the official .tst files, so keep a screenshot of each result for the report.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART B -->
+  <section class="view" id="view-part-b" hidden>
+    <div class="card page-head">
+      <div>
+        <span class="tag">Part B · Python assembler</span>
+        <h2>Two-Pass Assembler Studio</h2>
+        <p class="lede">Pass one strips comments and records each <span class="mono">(LABEL)</span> with its instruction address. Pass two writes 16-bit words, resolves symbols, and gives new variables RAM addresses from 16 upward. This studio is a JavaScript port of <span class="mono">assembler.py</span>.</p>
+      </div>
+    </div>
+    <div class="card presets">
+      <span class="eyebrow">Load preset program</span>
+      <div id="presetBtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <span class="status ok" id="asmStatus"></span>
+    </div>
+    <div class="grid-2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="card">
+        <div class="editor-head"><span class="eyebrow">Assembly source editor (.asm)</span><span class="eyebrow" id="lineCount"></span></div>
+        <textarea class="editor" id="asmEditor" spellcheck="false" aria-label="Assembly source"></textarea>
+        <div class="under"><span>Edit or paste assembly and it recompiles instantly.</span><button class="btn ghost" id="resetPreset" type="button">Reset to preset</button></div>
+        <p class="note">Add, Max and Rect are the standard course programs. Pong is too long to embed here, so test it with <span class="mono">assembler.py</span> on your computer and compare with the official output.</p>
+      </div>
+      <div class="outpanel">
+        <div class="out-head">
+          <div class="otabs" id="outTabs" role="tablist"><button data-t="hack" class="on">16-bit machine code (.hack)</button><button data-t="sym">Symbol table</button><button data-t="py">Python script</button></div>
+          <button class="copy" id="copyOut" type="button">Copy</button>
+        </div>
+        <div class="outbody" id="outBody" tabindex="0"></div>
+        <div class="stats" id="asmStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART C -->
+  <section class="view" id="view-part-c" hidden>
+    <div class="card page-head">
+      <div>
+        <span class="tag">Part C · Box program &amp; CPU software emulator</span>
+        <h2>Hack CPU &amp; Screen Emulator</h2>
+        <p class="lede">A 16-bit Hack CPU runs <span class="mono">Box.hack</span>, assembled from <span class="mono">Box.asm</span> by the assembler logic on this site. Pixels on the canvas are read straight from emulated screen memory, RAM[16384..24575].</p>
+      </div>
+      <span class="live" id="keyLive"><span class="dot"></span><span id="keyText">Key released · box erased</span></span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="cardhead"><span class="eyebrow">Hack screen memory display · 512 × 256 pixels</span><span class="eyebrow">SCREEN (16384) to KBD (24576)</span></div>
+        <div class="screen-wrap" style="margin-top:12px">
+          <canvas id="screen" width="512" height="256" role="img" aria-label="Emulated Hack screen"></canvas>
+          <div class="screen-cap"><span>Row 0 · cols 0 to 511</span><span>Box: rows <span data-bind="startRow"></span> to <span data-bind="endRow"></span> · cols 0 to <span data-bind="lastCol"></span></span><span>Row 255</span></div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="pauseBtn" type="button">Pause CPU</button>
+          <button class="btn" id="stepBtn" type="button" disabled>Single step</button>
+          <button class="btn" id="resetBtn" type="button">Reset</button>
+          <button class="btn hold" id="holdBtn" type="button">Hold key to draw box</button>
+          <label class="speed">Speed <input type="range" id="speed" min="200" max="20000" step="200" value="3000" aria-label="Instructions per frame"><span id="speedVal">3000x</span></label>
+        </div>
+        <div class="note"><b>How the keyboard polling works.</b> Press and hold any key on your keyboard, or hold the button above on a touch screen. The page writes the key code into RAM[24576]. The loop in <span class="mono">Box.hack</span> reads that word: non-zero writes -1 into rows <span data-bind="startRow"></span> to <span data-bind="endRow"></span>, and zero writes 0 to erase them.</div>
+        <details class="pre" style="margin-top:14px">
+          <summary class="eyebrow" style="cursor:pointer">Show Box.asm and build check</summary>
+          <p class="note" id="buildCheck"></p>
+          <div class="codebox" style="margin-top:10px"><ol class="src" id="boxSrc"></ol></div>
+        </details>
+      </div>
+      <div class="side">
+        <div class="card">
+          <div class="cardhead"><span class="eyebrow">Live CPU registers</span><span class="cyc" id="cycles">Cycle 0</span></div>
+          <div class="regs">
+            <div class="reg"><small>Program counter</small><b id="rPC">PC = 0</b></div>
+            <div class="reg"><small>A register</small><b id="rA">A = 0</b></div>
+            <div class="reg"><small>D register</small><b id="rD">D = 0</b></div>
+            <div class="reg"><small>Keyboard memory</small><b id="rK">RAM[24576] = 0</b></div>
+            <div class="reg wide"><small>ROM instruction code</small><b id="rI">0000000000000000</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Screen memory address monitor</span>
+          <p class="note" style="margin-top:6px">Direct reads of emulated memory around the box boundary.</p>
+          <div class="mem" id="memMon"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMISSION -->
+  <section class="view" id="view-submission" hidden>
+    <div class="card page-head">
+      <div>
+        <span class="tag">Final submission · Individual work</span>
+        <h2>Submission Checklist</h2>
+        <p class="lede">Tick items as you finish them. Ticks are remembered in this browser only.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="cardhead"><h3>Before you submit</h3><span class="cyc" id="chkCount"></span></div>
+        <div class="progress" aria-hidden="true"><i id="chkBar"></i></div>
+        <div class="check" id="checklist"></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <h5>Hack Computer Lab</h5>
+      <p>Capstone engineering project: <b>Make the Computer Draw a Box.</b> From NAND gates up to machine code running on hardware you built.</p>
+      <p class="mono" style="margin-top:10px">Course: ETCNTC301 · Nand to Tetris – I</p>
+    </div>
+    <div>
+      <h5>Assignment modules</h5>
+      <ul><li>Part A: Hack computer HDL</li><li>Part B: Python assembler</li><li>Part C: Box program and emulator</li></ul>
+    </div>
+    <div>
+      <h5>Hardware parameters (K = <span data-bind="k"></span>)</h5>
+      <dl>
+        <div><dt>Box starting row</dt><dd>Row <span data-bind="startRow"></span></dd></div>
+        <div><dt>Box dimensions</dt><dd><span data-bind="width"></span> px × <span data-bind="height"></span> rows</dd></div>
+        <div><dt>Screen start addr</dt><dd><span data-bind="startAddr"></span> (row <span data-bind="startRow"></span>, word 0)</dd></div>
+        <div><dt>Screen end addr</dt><dd><span data-bind="endAddr"></span> (row <span data-bind="endRow"></span>, word <span data-bind="lastWord"></span>)</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h5>University record</h5>
+      <div class="record">
+        <span>Student: <b data-bind="name"></b></span>
+        <span>Roll: <b data-bind="roll"></b></span>
+        <span>School: <b>School of Engineering &amp; Technology</b></span>
+        <span>University: <b>K.R. Mangalam University</b></span>
+        <span class="mono" style="margin-top:6px;font-size:11px">Individual work</span>
+      </div>
+    </div>
+  </footer>
+  <div class="legal"><span>© 2026 K.R. Mangalam University · ETCNTC301 capstone submission</span><span>Assembler and emulator run locally in your browser</span></div>
+</div>
+
+<!-- embedded sources (plain text, never executed) -->
+<script src="app.js?v=2" defer></script>
+
+</body></html>
+
+
+
+
